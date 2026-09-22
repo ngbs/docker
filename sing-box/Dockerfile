@@ -10,7 +10,7 @@ RUN set -ex && \
     export VERSION=$(wget -qO- https://api.github.com/repos/sagernet/sing-box/tags | grep '"name":' | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/') && \
     git clone --depth 1 --branch testing https://github.com/sagernet/sing-box.git . && \
     go build -v -trimpath -tags \
-        "with_gvisor,with_quic,with_wireguard,with_utls,with_acme,with_clash_api,with_grpc" \
+        "with_gvisor,with_quic,with_wireguard,with_utls,with_acme,with_clash_api,with_grpc,with_ocm" \
         -o /go/bin/sing-box \
         -ldflags "-X \"github.com/sagernet/sing-box/constant.Version=$VERSION\" -s -w -buildid=" \
         ./cmd/sing-box
