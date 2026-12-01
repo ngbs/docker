@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.25-alpine AS builder
+FROM golang:1.26-alpine AS builder
 WORKDIR /go/src
 ARG GOPROXY=""
 ENV GOPROXY=${GOPROXY}
 ENV CGO_ENABLED=1
+ENV GOTOOLCHAIN=auto
 RUN set -ex && \
     apk add git build-base linux-headers libcap-dev libbpf-dev wireguard-tools cmake libqrencode-dev && \
     export COMMIT=$(git rev-parse --short HEAD) && \
